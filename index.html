@@ -104,73 +104,138 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.formgri
 <div class="card" id="aiChat">
 <h2>Converse com seu treinador</h2><label>Sua mensagem</label><textarea id="aiQuestion" rows="3" placeholder="Ex.: Como posso organizar minha semana de atividades?"></textarea><button class="cta" style="width:100%;margin-top:10px" onclick="sendAI()">Enviar mensagem</button>
 </div>
-<div class="card" id="aiTasks" hidden>
-<h2>O que você quer que a IA faça?</h2><div class="item"><div><b>Montar um treino</b><div class="small muted">Criar uma proposta a partir das suas preferências.</div></div><button class="action" onclick="requestAITask('Montar um treino')">Selecionar</button></div>
-<div class="item"><div><b>Organizar minha semana</b><div class="small muted">Distribuir atividade e recuperação.</div></div><button class="action" onclick="requestAITask('Organizar minha semana')">Selecionar</button></div>
-<div class="item"><div><b>Explicar um exercício</b><div class="small muted">Entender objetivo e cuidados gerais.</div></div><button class="action" onclick="requestAITask('Explicar um exercício')">Selecionar</button></div>
-<div class="item"><div><b>Ideias de refeições equilibradas</b><div class="small muted">Sugestões variadas, sem dietas restritivas.</div></div><button class="action" onclick="requestAITask('Ideias de refeições equilibradas')">Selecionar</button></div>
+<div class="card" id="aiTasks" hidden><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0b">
+<meta name="description" content="FORGE AI — treinos, nutrição e evolução em um só lugar.">
+<link rel="manifest" href="manifest.json">
+<title>FORGE AI</title>
+<style>
+:root{--bg:#080c0a;--panel:#111915;--panel2:#17221b;--line:#26352b;--green:#8cff45;--green2:#b6ff83;--muted:#91a096;--white:#f3f8f4;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3522 0,transparent 40%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:90px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:720px;margin:auto;padding:18px 16px 28px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-size:22px;font-weight:900;letter-spacing:2px}.brand span{color:var(--green)}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.pill{border:1px solid var(--line);background:#101711;color:var(--green2);border-radius:30px;padding:8px 11px;font-size:12px}
+h1{font-size:28px;line-height:1.1;margin:5px 0 8px}h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 6px}.muted{color:var(--muted)}.small{font-size:12px}
+.hero{background:linear-gradient(135deg,#1b3020,#101713 70%);border:1px solid #36513a;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #35563b;border-radius:50%;right:-60px;top:-70px;box-shadow:0 0 0 18px #ffffff05,0 0 0 38px #ffffff04}
+.hero-content{position:relative;z-index:1}.hero p{color:#c3d2c6;margin:0 0 16px}.cta{background:var(--green);color:#10180e;border:0;border-radius:12px;padding:12px 16px;font-weight:800}
+.secondary{background:#1a261e;color:var(--green2);border:1px solid #36513a;border-radius:12px;padding:11px 14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.stat{font-size:25px;font-weight:850;color:var(--green)}.section{margin-top:24px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.progress{height:8px;background:#26332a;border-radius:20px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#68d92e,var(--green2));border-radius:20px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b110df2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:2px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5;backdrop-filter:blur(14px)}
+.nav button{flex:1;max-width:115px;border:0;background:transparent;color:#819087;font-size:10px;padding:7px 2px;border-radius:10px}.nav button b{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--green);background:#17231a}
+.view{display:none}.view.active{display:block}
+.item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #243129;gap:10px}.item:last-child{border:0}
+input,textarea,select{width:100%;background:#0b120e;border:1px solid var(--line);border-radius:11px;color:var(--white);padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--green)}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action{border:1px solid var(--line);background:#17221b;color:var(--white);border-radius:10px;padding:9px 11px}.danger{color:var(--red)}
+.badge{display:inline-block;color:var(--green2);background:#1d3020;border:1px solid #35543a;padding:5px 9px;border-radius:30px;font-size:11px}
+.avatar{width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,#314c34,#101b13);border:1px solid #527b4c;display:grid;place-items:center;font-size:35px}
+.empty{text-align:center;padding:24px 12px;color:var(--muted)}
+.timer{font-size:54px;font-weight:900;letter-spacing:2px;text-align:center;margin:20px 0;color:var(--green)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#d9ffd0;color:#10200e;padding:10px 16px;border-radius:30px;font-weight:700;display:none;z-index:9;white-space:nowrap}
+.exercise-row{display:grid;grid-template-columns:1fr 74px 74px auto;gap:7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.exercise-row input{padding:9px}.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}.hint{border-left:3px solid var(--green);padding:9px 12px;background:#142018;border-radius:8px;color:#c3d2c6;font-size:12px}
+@media(max-width:420px){.exercise-row{grid-template-columns:1fr 62px 62px auto}.exercise-row input{font-size:13px;padding:8px}}
+@media(min-width:600px){.app{padding-top:28px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="eyebrow">Seu progresso começa aqui</div><div class="brand">FORGE <span>AI</span></div></div><button class="pill" id="installBtn" hidden>＋ Instalar</button></header>
+<main>
+<section class="view active" id="home">
+<div class="hero"><div class="hero-content"><div class="eyebrow">Bem-vindo ao FORGE</div><h1 id="greeting">Construa sua evolução.</h1><p>Treine com consistência. Evolua no seu ritmo.</p><button class="cta" onclick="showView('workouts')">＋ Criar treino</button></div></div>
+<div class="grid">
+<div class="card"><div class="muted small">NÍVEL</div><div class="stat" id="level">1</div><div class="small muted" id="xpText">0 / 100 XP</div><div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
+<div class="card"><div class="muted small">SEQUÊNCIA</div><div class="stat" id="streak">0 🔥</div><div class="small muted">dias ativos registrados</div></div>
+<div class="card"><div class="muted small">TREINOS</div><div class="stat" id="workoutCount">0</div><div class="small muted">sessões registradas</div></div>
+<div class="card"><div class="muted small">MISSÕES</div><div class="stat" id="missionCount">0/3</div><div class="small muted">concluídas hoje</div></div>
 </div>
-<div class="section small muted" id="aiStatus">Conexão com IA: aguardando configuração segura do servidor.</div>
+<div class="section"><div class="row"><h2>Missões de hoje</h2><span class="badge">+ XP</span></div><div class="card" id="missions"></div></div>
+<div class="section"><h2>Acesso rápido</h2><div class="grid">
+<button class="card action" onclick="showView('workouts')">🏋️<br><b>Treinos</b><div class="small muted">Criar e acompanhar</div></button>
+<button class="card action" onclick="showView('food')">🥗<br><b>Nutrição</b><div class="small muted">Diário alimentar</div></button>
+<button class="card action" onclick="showView('progress')">📈<br><b>Evolução</b><div class="small muted">Ver histórico</div></button>
+<button class="card action" onclick="showView('ai')">✦<br><b>FORGE AI</b><div class="small muted">Assistente</div></button>
+</div></div>
 </section>
+
+<section class="view" id="workouts">
+<div class="eyebrow">Movimento e consistência</div><h1>Seus treinos</h1><p class="muted">Monte uma sessão manualmente ou use uma sugestão inicial para personalizar.</p>
+<div class="card">
+<h2>Criar treino</h2>
+<div class="tabs"><button class="cta" onclick="setBuilderMode('manual')">Manual</button><button class="secondary" onclick="setBuilderMode('suggested')">Sugestão automática</button></div>
+<div id="builderModeText" class="hint">Adicione exercícios que você já conhece e consegue executar com segurança. Peça orientação a um profissional sobre técnica e carga.</div>
+<label>Nome do treino</label><input id="builderName" placeholder="Ex.: Treino de corpo inteiro">
+<div class="formgrid"><div><label>Tipo</label><select id="builderType"><option value="full">Corpo inteiro</option><option value="upper">Parte superior</option><option value="lower">Parte inferior</option><option value="mobility">Mobilidade</option></select></div><div><label>Duração aproximada (min)</label><input id="builderDuration" type="number" min="5" max="180" placeholder="40"></div></div>
+<label>Adicionar exercício</label>
+<div class="formgrid"><div><input id="exerciseName" placeholder="Nome do exercício"></div><div><select id="exerciseGroup"><option>Geral</option><option>Parte superior</option><option>Parte inferior</option><option>Mobilidade</option><option>Cardio leve</option></select></div></div>
+<div class="formgrid"><div><label>Séries</label><input id="exerciseSets" type="number" min="1" max="6" value="2"></div><div><label>Repetições ou tempo</label><input id="exerciseReps" placeholder="8–12 ou 30 s"></div></div>
+<button class="secondary" style="width:100%;margin-top:10px" onclick="addExercise()">＋ Adicionar exercício</button>
+<div class="section"><div class="row"><h3>Exercícios do treino</h3><span class="badge" id="exerciseCount">0 exercícios</span></div><div id="builderExercises" class="muted small">Nenhum exercício adicionado.</div></div>
+<button class="cta" style="width:100%;margin-top:14px" onclick="savePlan()">Salvar treino</button>
+</div>
+<div class="section"><h2>Meus treinos salvos</h2><div class="card" id="planList"></div></div>
+<div class="section row"><h2>Histórico de sessões</h2><button class="action" onclick="showView('timer')">⏱ Descanso</button></div><div class="card" id="workoutList"></div>
+</section>
+
+<section class="view" id="food">
+<div class="eyebrow">Hábitos alimentares</div><h1>Diário alimentar</h1><p class="muted">Registre o que comeu, sem julgamentos ou metas restritivas.</p>
+<div class="card"><h2>Adicionar refeição</h2><label>Alimento / refeição</label><input id="foodName" placeholder="Ex.: Arroz, feijão e frango"><div class="formgrid"><div><label>Momento</label><select id="foodMoment"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Outro</option></select></div><div><label>Observação (opcional)</label><input id="foodNote" placeholder="Detalhes"></div></div><button class="cta" style="width:100%;margin-top:14px" onclick="addFood()">Salvar refeição · +10 XP</button></div>
+<div class="section"><h2>Registros</h2><div class="card" id="foodList"></div></div>
+</section>
+
+<section class="view" id="progress">
+<div class="eyebrow">Sua jornada</div><h1>Evolução</h1><div class="card row"><div><div class="muted small">SEU AVATAR</div><h2 id="profileName">Atleta FORGE</h2><span class="badge">Nível <span id="profileLevel">1</span></span></div><div class="avatar">🧑🏻‍🚀</div></div>
+<div class="grid"><div class="card"><div class="muted small">XP TOTAL</div><div class="stat" id="totalXP">0</div></div><div class="card"><div class="muted small">CONQUISTAS</div><div class="stat" id="achievements">0</div></div></div>
+<div class="card"><h2>Seu perfil</h2><label>Como quer ser chamado?</label><input id="nameInput" placeholder="Seu apelido"><button class="secondary" style="margin-top:10px;width:100%" onclick="saveProfile()">Salvar perfil</button></div>
+<div class="section"><h2>Conquistas</h2><div class="card" id="achievementList"></div></div>
+</section>
+
+<section class="view" id="timer">
+<div class="eyebrow">Intervalo entre séries</div><h1>Cronômetro</h1><div class="card"><div class="timer" id="timerDisplay">01:30</div><div class="formgrid"><button class="action" onclick="setTimer(60)">60 segundos</button><button class="action" onclick="setTimer(90)">90 segundos</button><button class="action" onclick="setTimer(120)">2 minutos</button><button class="action" onclick="setTimer(180)">3 minutos</button></div><div class="row" style="margin-top:16px"><button class="cta" onclick="toggleTimer()" id="timerToggle">Iniciar</button><button class="secondary" onclick="resetTimer()">Reiniciar</button></div></div>
+</section>
+
+<section class="view" id="ai">
+<div class="eyebrow">Assistente inteligente</div><h1>FORGE AI</h1><div class="card"><div class="row"><div><span class="badge">Preparado para conexão</span><h2 style="margin-top:10px">Sua IA de treino e nutrição</h2></div><div style="font-size:32px">✦</div></div><p class="muted">A interface de conversa e execução será conectada a um serviço de IA por um servidor seguro. Ainda não há respostas reais neste módulo.</p><label>O que você quer pedir?</label><textarea id="aiQuestion" rows="3" placeholder="Ex.: Ajude a organizar meus treinos da semana."></textarea><button class="secondary" style="width:100%;margin-top:10px" onclick="toast('A conexão segura com a IA será configurada na próxima etapa.')">Enviar pergunta</button></div></section>
 </main></div>
 <nav class="nav">
-<button class="active" data-view="home" onclick="showView('home')"><b>⌂</b>Início</button>
-<button data-view="workouts" onclick="showView('workouts')"><b>♜</b>Treinos</button>
-<button data-view="food" onclick="showView('food')"><b>◉</b>Nutrição</button>
-<button data-view="progress" onclick="showView('progress')"><b>↗</b>Evolução</button>
-<button data-view="ai" onclick="showView('ai')"><b>✦</b>IA</button>
+<button class="active" data-view="home" onclick="showView('home')"><b>⌂</b>Início</button><button data-view="workouts" onclick="showView('workouts')"><b>♜</b>Treinos</button><button data-view="food" onclick="showView('food')"><b>◉</b>Nutrição</button><button data-view="progress" onclick="showView('progress')"><b>↗</b>Evolução</button><button data-view="ai" onclick="showView('ai')"><b>✦</b>IA</button>
 </nav>
 <div class="toast" id="toast"></div>
 <script>
 const KEY='forge_ai_data_v1';
 let data=JSON.parse(localStorage.getItem(KEY)||'null')||{name:'',xp:0,workouts:[],foods:[],missions:{},lastActive:'',streak:0};
-data.plans=Array.isArray(data.plans)?data.plans:[];
-data.workouts=Array.isArray(data.workouts)?data.workouts:[];
-data.foods=Array.isArray(data.foods)?data.foods:[];
-let draft=[],activeSession=null,suggested=null;
-const EXERCISES=[
-{name:'Agachamento livre',group:'Pernas'}, {name:'Ponte de glúteos',group:'Pernas'}, {name:'Elevação de panturrilhas',group:'Pernas'},
-{name:'Flexão inclinada na parede ou banco',group:'Parte superior'}, {name:'Remada com elástico leve',group:'Parte superior'},
-{name:'Bird-dog',group:'Core e estabilidade'}, {name:'Prancha curta adaptada',group:'Core e estabilidade'},
-{name:'Mobilidade de ombros',group:'Mobilidade'}, {name:'Mobilidade de quadril',group:'Mobilidade'}
-];
+data.workouts=data.workouts||[];data.foods=data.foods||[];data.missions=data.missions||{};data.plans=data.plans||[];
+let draft=[],builderMode='manual';
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2100)}
 function level(){return Math.floor(data.xp/100)+1}
 function gain(n){data.xp+=n;toast('+'+n+' XP conquistados!')}
-function today(){return new Date().toLocaleDateString('en-CA')}
+function today(){return new Date().toISOString().slice(0,10)}
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo(0,0);render()}
-function setWorkoutMode(mode){document.getElementById('manualBuilder').hidden=mode!=='manual';document.getElementById('autoBuilder').hidden=mode!=='auto';}
-function fillExerciseSelect(){document.getElementById('exerciseSelect').innerHTML=EXERCISES.map((e,i)=>`<option value="${i}">${esc(e.name)} · ${esc(e.group)}</option>`).join('')}
-function addExerciseToPlan(){let e=EXERCISES[Number(document.getElementById('exerciseSelect').value)];if(!e)return;draft.push({name:e.name,sets:2,reps:'8–10',done:false});renderDraft()}
-function renderDraft(){document.getElementById('planExercises').innerHTML=draft.length?draft.map((e,i)=>`<div class="exercise-row"><div class="row"><b>${esc(e.name)}</b><button class="action danger" onclick="removeDraft(${i})">Remover</button></div><div class="exercise-meta"><div><label>Séries</label><input type="number" min="1" max="5" value="${e.sets}" onchange="draft[${i}].sets=Math.max(1,Math.min(5,Number(this.value)||1))"></div><div><label>Repetições</label><input value="${esc(e.reps)}" maxlength="15" onchange="draft[${i}].reps=this.value"></div><div><label>Descanso (s)</label><input type="number" min="30" max="180" value="${e.rest||60}" onchange="draft[${i}].rest=Math.max(30,Math.min(180,Number(this.value)||60))"></div></div></div>`).join(''):'<div class="empty">Adicione exercícios para montar seu treino.</div>'}
+function setBuilderMode(mode){builderMode=mode;let msg=document.getElementById('builderModeText');if(mode==='suggested'){let type=document.getElementById('builderType').value;let suggestions={full:['Agachamento até uma amplitude confortável','Flexão inclinada na parede ou banco','Remada com elástico leve','Caminhada leve'],upper:['Flexão na parede','Remada com elástico leve','Mobilidade de ombros'],lower:['Sentar e levantar de uma cadeira','Elevação de panturrilhas com apoio','Ponte de glúteos'],mobility:['Mobilidade de ombros','Mobilidade de quadril','Alongamento leve e confortável']};draft=suggestions[type].map(n=>({name:n,sets:2,reps:'8–10, confortável'}));msg.textContent='Sugestão inicial carregada. Ajuste ou remova os exercícios conforme sua experiência e orientação profissional.';renderDraft();}else{msg.textContent='Adicione exercícios que você já conhece e consegue executar com segurança. Peça orientação a um profissional sobre técnica e carga.'}}
+function addExercise(){let name=document.getElementById('exerciseName').value.trim();if(!name){toast('Digite o nome do exercício.');return}let sets=Math.max(1,Math.min(6,Number(document.getElementById('exerciseSets').value)||2));let reps=document.getElementById('exerciseReps').value.trim()||'8–10';draft.push({name,group:document.getElementById('exerciseGroup').value,sets,reps});document.getElementById('exerciseName').value='';document.getElementById('exerciseReps').value='';renderDraft()}
 function removeDraft(i){draft.splice(i,1);renderDraft()}
-function savePlan(){let name=document.getElementById('planName').value.trim();if(!name||!draft.length){toast('Dê um nome e adicione ao menos um exercício.');return}data.plans.unshift({id:Date.now(),name,exercises:draft.map(e=>({...e})),created:today()});draft=[];document.getElementById('planName').value='';renderDraft();save();toast('Treino salvo!')}
-function generateSuggestedPlan(){let focus=document.getElementById('autoFocus').value;let sets=[
-{ name:'Corpo inteiro',ex:['Agachamento livre','Flexão inclinada na parede ou banco','Ponte de glúteos','Bird-dog']},
-{ name:'Parte superior',ex:['Flexão inclinada na parede ou banco','Remada com elástico leve','Mobilidade de ombros']},
-{ name:'Parte inferior',ex:['Agachamento livre','Ponte de glúteos','Elevação de panturrilhas','Mobilidade de quadril']},
-{ name:'Mobilidade leve',ex:['Mobilidade de ombros','Mobilidade de quadril','Bird-dog']}
-];let idx={full:0,upper:1,lower:2,mobility:3}[focus],p=sets[idx];suggested={name:p.name+' · sugestão',exercises:p.ex.map(n=>({name:n,sets:2,reps:'8–10',rest:60}))};document.getElementById('suggestedPlan').innerHTML=`<div class="notice">Sugestão criada como ponto de partida. Ajuste ou peça orientação a um profissional antes de experimentar movimentos novos.</div><div class="card section"><h3>${esc(suggested.name)}</h3>${suggested.exercises.map(e=>`<div class="item"><b>${esc(e.name)}</b><span class="small muted">${e.sets} séries · ${e.reps}</span></div>`).join('')}<button class="cta" style="width:100%;margin-top:12px" onclick="saveSuggested()">Salvar esta sugestão</button></div>`}
-function saveSuggested(){if(!suggested)return;data.plans.unshift({id:Date.now(),name:suggested.name,exercises:suggested.exercises.map(e=>({...e})),created:today()});suggested=null;document.getElementById('suggestedPlan').innerHTML='';save();toast('Sugestão salva nos seus treinos!')}
-function startWorkout(id){let p=data.plans.find(x=>x.id===id);if(!p)return;activeSession={planId:id,name:p.name,started:Date.now(),exercises:p.exercises.map(e=>({...e,done:false}))};document.getElementById('activeTitle').textContent=p.name;document.getElementById('sessionNote').value='';showView('activeWorkout');renderActiveExercises();}
-function toggleExercise(i,checked){activeSession.exercises[i].done=checked;renderActiveExercises()}
-function renderActiveExercises(){document.getElementById('activeExercises').innerHTML=activeSession?activeSession.exercises.map((e,i)=>`<label class="checkline"><input type="checkbox" ${e.done?'checked':''} onchange="toggleExercise(${i},this.checked)"><span><b>${esc(e.name)}</b><div class="small muted">${e.sets} séries · ${esc(e.reps)} repetições · descanso sugerido ${e.rest||60}s</div></span></label>`).join(''):'<div class="empty">Nenhuma sessão ativa.</div>'}
-function finishWorkout(){if(!activeSession)return;let duration=Math.max(1,Math.round((Date.now()-activeSession.started)/60000));data.workouts.unshift({name:activeSession.name,duration,note:document.getElementById('sessionNote').value.trim(),date:today(),exercises:activeSession.exercises.map(e=>({...e}))});data.missions[today()]??={};data.missions[today()].workout=true;gain(25);activeSession=null;save();showView('workouts');toast('Sessão registrada!')}
+function renderDraft(){document.getElementById('exerciseCount').textContent=draft.length+' exercício(s)';document.getElementById('builderExercises').innerHTML=draft.length?draft.map((e,i)=>`<div class="exercise-row"><div><b>${esc(e.name)}</b><div class="small muted">${esc(e.group||'Geral')}</div></div><span class="small">${e.sets} séries</span><span class="small">${esc(e.reps)}</span><button class="action danger" onclick="removeDraft(${i})" aria-label="Remover">×</button></div>`).join(''):'<div class="empty">Nenhum exercício adicionado.</div>'}
+function savePlan(){let name=document.getElementById('builderName').value.trim();if(!name){toast('Dê um nome ao treino.');return}if(!draft.length){toast('Adicione pelo menos um exercício.');return}let duration=Math.max(5,Math.min(180,Number(document.getElementById('builderDuration').value)||30));data.plans.unshift({id:Date.now(),name,type:document.getElementById('builderType').value,duration,exercises:draft.map(e=>({...e})),created:today()});draft=[];document.getElementById('builderName').value='';document.getElementById('builderDuration').value='';setBuilderMode('manual');save();toast('Treino salvo!')}
+function deletePlan(id){data.plans=data.plans.filter(p=>p.id!==id);save()}
+function startPlan(id){let p=data.plans.find(x=>x.id===id);if(!p)return;data.workouts.unshift({name:p.name,duration:p.duration,note:p.exercises.map(e=>e.name+' ('+e.sets+' séries)').join(', '),date:today(),planId:p.id});data.missions[today()]??={};data.missions[today()].workout=true;gain(25);save();toast('Sessão registrada! Faça pausas e respeite seu ritmo.')}
+function addWorkout(){let name=document.getElementById('workoutName')?.value.trim(),duration=Number(document.getElementById('workoutDuration')?.value);if(!name||!duration||duration<1){toast('Preencha o nome e a duração.');return}data.workouts.unshift({name,duration,note:document.getElementById('workoutNote').value,date:today()});data.missions[today()]??={};data.missions[today()].workout=true;gain(25);save()}
 function addFood(){let name=document.getElementById('foodName').value.trim();if(!name){toast('Informe a refeição.');return}data.foods.unshift({name,moment:document.getElementById('foodMoment').value,note:document.getElementById('foodNote').value,date:today()});data.missions[today()]??={};data.missions[today()].food=true;gain(10);document.getElementById('foodName').value='';document.getElementById('foodNote').value='';save()}
 function saveProfile(){data.name=document.getElementById('nameInput').value.trim();save();toast('Perfil salvo!')}
-function setAiMode(mode){document.getElementById('aiChat').hidden=mode!=='chat';document.getElementById('aiTasks').hidden=mode!=='tasks'}
-function sendAI(){let q=document.getElementById('aiQuestion').value.trim();if(!q){toast('Escreva sua mensagem primeiro.');return}toast('A IA ainda não está conectada. Sua mensagem não foi enviada.')}
-function requestAITask(task){toast('“'+task+'” ficará disponível quando conectarmos a IA.')}
-function render(){let lv=level(),xp=data.xp%100,m=data.missions[today()]||{};document.getElementById('greeting').textContent=data.name?'Vamos nessa, '+data.name+'!':'Construa sua evolução.';document.getElementById('level').textContent=lv;document.getElementById('xpText').textContent=xp+' / 100 XP';document.getElementById('xpBar').style.width=xp+'%';document.getElementById('streak').textContent=data.streak+' 🔥';document.getElementById('workoutCount').textContent=data.workouts.length;let done=[m.workout,m.food,m.rest].filter(Boolean).length;document.getElementById('missionCount').textContent=done+'/3';document.getElementById('missions').innerHTML=[['workout','Registrar um treino','+25 XP'],['food','Registrar uma refeição','+10 XP'],['rest','Separar um tempo para recuperar','Hábito']].map(([k,n,x])=>`<div class="item"><div><b>${n}</b><div class="small muted">${x}</div></div><span class="badge">${m[k]?'Concluída ✓':'Em aberto'}</span></div>`).join('');
-document.getElementById('savedPlans').innerHTML=data.plans.length?data.plans.map(p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="small muted">${p.exercises.length} exercícios · ${p.created||''}</div></div><button class="action" onclick="startWorkout(${p.id})">Iniciar</button></div>`).join(''):'<div class="empty">Seus treinos salvos aparecerão aqui.</div>';
-document.getElementById('workoutList').innerHTML=data.workouts.length?data.workouts.map(w=>`<div class="item"><div><b>${esc(w.name)}</b><div class="small muted">${w.date} · ${w.duration} min ${w.note?'· '+esc(w.note):''}</div></div><span class="badge">+25 XP</span></div>`).join(''):'<div class="empty">Suas sessões aparecerão aqui.</div>';
-document.getElementById('foodList').innerHTML=data.foods.length?data.foods.map(f=>`<div class="item"><div><b>${esc(f.name)}</b><div class="small muted">${esc(f.moment)} · ${f.date}${f.note?' · '+esc(f.note):''}</div></div></div>`).join(''):'<div class="empty">Suas refeições aparecerão aqui.</div>';
-document.getElementById('profileName').textContent=data.name||'Atleta FORGE';document.getElementById('profileLevel').textContent=lv;document.getElementById('totalXP').textContent=data.xp;document.getElementById('achievements').textContent=(data.workouts.length>=1?1:0)+(data.workouts.length>=5?1:0)+(data.foods.length>=1?1:0);document.getElementById('nameInput').value=data.name;
-let a=[['Primeiro passo','Registre seu primeiro treino.',data.workouts.length>=1],['Constância','Registre cinco treinos.',data.workouts.length>=5],['Atenção à rotina','Registre sua primeira refeição.',data.foods.length>=1]];document.getElementById('achievementList').innerHTML=a.map(([n,d,ok])=>`<div class="item"><div><b>${n}</b><div class="small muted">${d}</div></div><span class="badge">${ok?'Desbloqueada':'Bloqueada'}</span></div>`).join('');}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let remaining=90,interval=null;function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function updateTimer(){document.getElementById('timerDisplay').textContent=fmt(remaining)}function setTimer(s){remaining=s;updateTimer();if(interval){clearInterval(interval);interval=null;document.getElementById('timerToggle').textContent='Iniciar'}}function toggleTimer(){if(interval){clearInterval(interval);interval=null;document.getElementById('timerToggle').textContent='Continuar'}else{document.getElementById('timerToggle').textContent='Pausar';interval=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(interval);interval=null;document.getElementById('timerToggle').textContent='Iniciar';toast('Descanso concluído!')}},1000)}}function resetTimer(){setTimer(90);document.getElementById('timerToggle').textContent='Iniciar'}
-fillExerciseSelect();renderDraft();render();updateTimer();
+function render(){let lv=level(),xp=data.xp%100,m=data.missions[today()]||{};document.getElementById('greeting').textContent=data.name?'Vamos nessa, '+data.name+'!':'Construa sua evolução.';document.getElementById('level').textContent=lv;document.getElementById('xpText').textContent=xp+' / 100 XP';document.getElementById('xpBar').style.width=xp+'%';document.getElementById('streak').textContent=data.streak+' 🔥';document.getElementById('workoutCount').textContent=data.workouts.length;let done=[m.workout,m.food,m.rest].filter(Boolean).length;document.getElementById('missionCount').textContent=done+'/3';document.getElementById('missions').innerHTML=[['workout','Registrar uma sessão de movimento','+25 XP'],['food','Registrar uma refeição','+10 XP'],['rest','Separar um tempo para recuperar','Hábito']].map(([k,n,x])=>`<div class="item"><div><b>${n}</b><div class="small muted">${x}</div></div><span class="badge">${m[k]?'Concluída ✓':'Em aberto'}</span></div>`).join('');
+document.getElementById('planList').innerHTML=data.plans.length?data.plans.map(p=>`<div class="item"><div style="flex:1"><b>${esc(p.name)}</b><div class="small muted">${p.exercises.length} exercícios · cerca de ${p.duration} min</div><div class="small muted">${p.exercises.map(e=>esc(e.name)).join(' · ')}</div><button class="secondary" style="margin-top:8px" onclick="startPlan(${p.id})">Registrar sessão</button></div><button class="action danger" onclick="deletePlan(${p.id})">Excluir</button></div>`).join(''):'<div class="empty">Seus treinos salvos aparecerão aqui.</div>';
+document.getElementById('workoutList').innerHTML=data.workouts.length?data.workouts.map(w=>`<div class="item"><div><b>${esc(w.name)}</b><div class="small muted">${esc(w.date)} · ${w.duration} min ${w.note?'· '+esc(w.note):''}</div></div><span class="badge">+25 XP</span></div>`).join(''):'<div class="empty">Suas sessões aparecerão aqui.</div>';
+document.getElementById('foodList').innerHTML=data.foods.length?data.foods.map(f=>`<div class="item"><div><b>${esc(f.name)}</b><div class="small muted">${esc(f.moment)} · ${esc(f.date)}${f.note?' · '+esc(f.note):''}</div></div></div>`).join(''):'<div class="empty">Suas refeições aparecerão aqui.</div>';
+document.getElementById('profileName').textContent=data.name||'Atleta FORGE';document.getElementById('profileLevel').textContent=lv;document.getElementById('totalXP').textContent=data.xp;document.getElementById('achievements').textContent=(data.workouts.length>=1?1:0)+(data.workouts.length>=5?1:0)+(data.foods.length>=1?1:0);document.getElementById('nameInput').value=data.name;let a=[['Primeiro passo','Registre sua primeira sessão.',data.workouts.length>=1],['Constância','Registre cinco sessões.',data.workouts.length>=5],['Atenção à rotina','Registre sua primeira refeição.',data.foods.length>=1]];document.getElementById('achievementList').innerHTML=a.map(([n,d,ok])=>`<div class="item"><div><b>${n}</b><div class="small muted">${d}</div></div><span class="badge">${ok?'Desbloqueada':'Bloqueada'}</span></div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let remaining=90,interval=null;function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function updateTimer(){document.getElementById('timerDisplay').textContent=fmt(remaining)}function setTimer(s){remaining=s;updateTimer();if(interval){clearInterval(interval);interval=null;document.getElementById('timerToggle').textContent='Iniciar'}}function toggleTimer(){if(interval){clearInterval(interval);interval=null;document.getElementById('timerToggle').textContent='Continuar'}else{document.getElementById('timerToggle').textContent='Pausar';interval=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(interval);interval=null;document.getElementById('timerToggle').textContent='Iniciar';toast('Descanso concluído!') }},1000)}}function resetTimer(){setTimer(90);document.getElementById('timerToggle').textContent='Iniciar'}
+render();renderDraft();updateTimer();
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;let b=document.getElementById('installBtn');b.hidden=false;b.onclick=async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;b.hidden=true}});
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
