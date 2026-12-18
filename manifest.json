@@ -1,0 +1,9 @@
+{
+  "name": "FORGE AI",
+  "short_name": "FORGE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080c0a",
+  "theme_color": "#090d0b",
+  "description": "Treinos, nutrição e evolução."
+}

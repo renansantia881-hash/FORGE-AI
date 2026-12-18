@@ -1,0 +1,17 @@
+# FORGE AI — primeira versão
+
+## O que funciona
+- Interface responsiva com visual escuro e verde.
+- Perfil local, registro de treinos e refeições.
+- XP, níveis, missões e conquistas iniciais.
+- Cronômetro de descanso.
+- Dados salvos no armazenamento local do navegador.
+
+## Limitações desta versão
+- O chat ainda é uma interface de preparação, não uma IA real.
+- Não há sincronização entre aparelhos nem backup na nuvem.
+- Não é um APK. É um PWA instalável depois de hospedado em HTTPS.
+- Não inclui ainda análise de fotos ou planos automáticos.
+
+## Como testar
+Abra `index.html` no navegador para testar a interface. Para instalar como aplicativo, publique os arquivos em um endereço HTTPS (por exemplo, GitHub Pages) e abra o endereço no Chrome do Android; use o menu do navegador > Instalar app / Adicionar à tela inicial.

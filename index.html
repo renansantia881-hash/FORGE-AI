@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0b">
+<meta name="description" content="FORGE AI — treinos, nutrição e evolução em um só lugar.">
+<link rel="manifest" href="manifest.json">
+<title>FORGE AI</title>
+<style>
+:root{--bg:#080c0a;--panel:#111915;--panel2:#17221b;--line:#26352b;--green:#8cff45;--green2:#b6ff83;--muted:#91a096;--white:#f3f8f4;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3522 0,transparent 40%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:90px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:720px;margin:auto;padding:18px 16px 28px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-size:22px;font-weight:900;letter-spacing:2px}.brand span{color:var(--green)}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.pill{border:1px solid var(--line);background:#101711;color:var(--green2);border-radius:30px;padding:8px 11px;font-size:12px}
+h1{font-size:28px;line-height:1.1;margin:5px 0 8px}h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 6px}.muted{color:var(--muted)}.small{font-size:12px}
+.hero{background:linear-gradient(135deg,#1b3020,#101713 70%);border:1px solid #36513a;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #35563b;border-radius:50%;right:-60px;top:-70px;box-shadow:0 0 0 18px #ffffff05,0 0 0 38px #ffffff04}
+.hero-content{position:relative;z-index:1}.hero p{color:#c3d2c6;margin:0 0 16px}.cta{background:var(--green);color:#10180e;border:0;border-radius:12px;padding:12px 16px;font-weight:800}
+.secondary{background:#1a261e;color:var(--green2);border:1px solid #36513a;border-radius:12px;padding:11px 14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.stat{font-size:25px;font-weight:850;color:var(--green)}.section{margin-top:24px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.progress{height:8px;background:#26332a;border-radius:20px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#68d92e,var(--green2));border-radius:20px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b110df2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:2px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5;backdrop-filter:blur(14px)}
+.nav button{flex:1;max-width:115px;border:0;background:transparent;color:#819087;font-size:10px;padding:7px 2px;border-radius:10px}.nav button b{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--green);background:#17231a}
+.view{display:none}.view.active{display:block}
+.item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #243129;gap:10px}.item:last-child{border:0}
+input,textarea,select{width:100%;background:#0b120e;border:1px solid var(--line);border-radius:11px;color:var(--white);padding:12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--green)}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action{border:1px solid var(--line);background:#17221b;color:var(--white);border-radius:10px;padding:9px 11px}.danger{color:var(--red)}
+.badge{display:inline-block;color:var(--green2);background:#1d3020;border:1px solid #35543a;padding:5px 9px;border-radius:30px;font-size:11px}
+.avatar{width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,#314c34,#101b13);border:1px solid #527b4c;display:grid;place-items:center;font-size:35px}
+.empty{text-align:center;padding:24px 12px;color:var(--muted)}
+.timer{font-size:54px;font-weight:900;letter-spacing:2px;text-align:center;margin:20px 0;color:var(--green)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#d9ffd0;color:#10200e;padding:10px 16px;border-radius:30px;font-weight:700;display:none;z-index:9;white-space:nowrap}
+@media(min-width:600px){.app{padding-top:28px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="eyebrow">Seu progresso começa aqui</div><div class="brand">FORGE <span>AI</span></div></div><button class="pill" id="installBtn" hidden>＋ Instalar</button></header>
+
+<main>
+<section class="view active" id="home">
+<div class="hero"><div class="hero-content"><div class="eyebrow">Bem-vindo ao FORGE</div><h1 id="greeting">Construa sua evolução.</h1><p>Treine com consistência. Evolua no seu ritmo.</p><button class="cta" onclick="showView('workouts')">＋ Registrar treino</button></div></div>
+<div class="grid">
+<div class="card"><div class="muted small">NÍVEL</div><div class="stat" id="level">1</div><div class="small muted" id="xpText">0 / 100 XP</div><div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
+<div class="card"><div class="muted small">SEQUÊNCIA</div><div class="stat" id="streak">0 🔥</div><div class="small muted">dias ativos registrados</div></div>
+<div class="card"><div class="muted small">TREINOS</div><div class="stat" id="workoutCount">0</div><div class="small muted">sessões registradas</div></div>
+<div class="card"><div class="muted small">MISSÕES</div><div class="stat" id="missionCount">0/3</div><div class="small muted">concluídas hoje</div></div>
+</div>
+<div class="section"><div class="row"><h2>Missões de hoje</h2><span class="badge">+ XP</span></div><div class="card" id="missions"></div></div>
+<div class="section"><h2>Acesso rápido</h2><div class="grid">
+<button class="card action" onclick="showView('workouts')">🏋️<br><b>Treinos</b><div class="small muted">Registrar sessão</div></button>
+<button class="card action" onclick="showView('food')">🥗<br><b>Nutrição</b><div class="small muted">Diário alimentar</div></button>
+<button class="card action" onclick="showView('progress')">📈<br><b>Evolução</b><div class="small muted">Ver histórico</div></button>
+<button class="card action" onclick="showView('ai')">✦<br><b>FORGE AI</b><div class="small muted">Assistente</div></button>
+</div></div>
+</section>
+
+<section class="view" id="workouts">
+<div class="eyebrow">Movimento e consistência</div><h1>Seus treinos</h1><p class="muted">Registre suas sessões e acompanhe sua rotina.</p>
+<div class="card"><h2>Novo treino</h2><label>Nome do treino</label><input id="workoutName" placeholder="Ex.: Costas e bíceps"><div class="formgrid"><div><label>Duração (min)</label><input id="workoutDuration" type="number" min="1" placeholder="60"></div><div><label>Observação</label><input id="workoutNote" placeholder="Como foi?"></div></div><button class="cta" style="width:100%;margin-top:14px" onclick="addWorkout()">Salvar treino · +25 XP</button></div>
+<div class="section row"><h2>Histórico</h2><button class="action" onclick="showView('timer')">⏱ Descanso</button></div><div class="card" id="workoutList"></div>
+</section>
+
+<section class="view" id="food">
+<div class="eyebrow">Hábitos alimentares</div><h1>Diário alimentar</h1><p class="muted">Registre o que comeu, sem julgamentos ou metas restritivas.</p>
+<div class="card"><h2>Adicionar refeição</h2><label>Alimento / refeição</label><input id="foodName" placeholder="Ex.: Arroz, feijão e frango"><div class="formgrid"><div><label>Momento</label><select id="foodMoment"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Outro</option></select></div><div><label>Observação (opcional)</label><input id="foodNote" placeholder="Porção / detalhes"></div></div><button class="cta" style="width:100%;margin-top:14px" onclick="addFood()">Salvar refeição · +10 XP</button></div>
+<div class="section"><h2>Registros</h2><div class="card" id="foodList"></div></div>
+</section>
+
+<section class="view" id="progress">
+<div class="eyebrow">Sua jornada</div><h1>Evolução</h1><div class="card row"><div><div class="muted small">SEU AVATAR</div><h2 id="profileName">Atleta FORGE</h2><span class="badge">Nível <span id="profileLevel">1</span></span></div><div class="avatar">🧑🏻‍🚀</div></div>
+<div class="grid"><div class="card"><div class="muted small">XP TOTAL</div><div class="stat" id="totalXP">0</div></div><div class="card"><div class="muted small">CONQUISTAS</div><div class="stat" id="achievements">0</div></div></div>
+<div class="card"><h2>Seu perfil</h2><label>Como quer ser chamado?</label><input id="nameInput" placeholder="Seu apelido"><button class="secondary" style="margin-top:10px;width:100%" onclick="saveProfile()">Salvar perfil</button></div>
+<div class="section"><h2>Conquistas</h2><div class="card" id="achievementList"></div></div>
+</section>
+
+<section class="view" id="timer">
+<div class="eyebrow">Intervalo entre séries</div><h1>Cronômetro</h1><div class="card"><div class="timer" id="timerDisplay">01:30</div><div class="formgrid"><button class="action" onclick="setTimer(60)">60 segundos</button><button class="action" onclick="setTimer(90)">90 segundos</button><button class="action" onclick="setTimer(120)">2 minutos</button><button class="action" onclick="setTimer(180)">3 minutos</button></div><div class="row" style="margin-top:16px"><button class="cta" onclick="toggleTimer()" id="timerToggle">Iniciar</button><button class="secondary" onclick="resetTimer()">Reiniciar</button></div></div>
+</section>
+
+<section class="view" id="ai">
+<div class="eyebrow">Assistente inteligente</div><h1>FORGE AI</h1><div class="card"><div class="row"><div><span class="badge">Módulo preparado</span><h2 style="margin-top:10px">Sua IA de treino e nutrição</h2></div><div style="font-size:32px">✦</div></div><p class="muted">A interface está pronta. Para ativar respostas reais, análise de fotos e planos personalizados, precisaremos conectar um serviço de IA com chave segura em um servidor.</p><p class="small muted">Por enquanto, este espaço não finge ser uma IA ativa. Seus registros ficam salvos neste aparelho.</p><label>O que você quer perguntar?</label><textarea id="aiQuestion" rows="3" placeholder="Ex.: Como organizar meus exercícios da semana?"></textarea><button class="secondary" style="width:100%;margin-top:10px" onclick="toast('A IA real será conectada na próxima etapa.')">Enviar pergunta</button></div>
+</section>
+</main>
+</div>
+<nav class="nav">
+<button class="active" data-view="home" onclick="showView('home')"><b>⌂</b>Início</button>
+<button data-view="workouts" onclick="showView('workouts')"><b>♜</b>Treinos</button>
+<button data-view="food" onclick="showView('food')"><b>◉</b>Nutrição</button>
+<button data-view="progress" onclick="showView('progress')"><b>↗</b>Evolução</button>
+<button data-view="ai" onclick="showView('ai')"><b>✦</b>IA</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='forge_ai_data_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{name:'',xp:0,workouts:[],foods:[],missions:{},lastActive:'',streak:0};
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2100)}
+function level(){return Math.floor(data.xp/100)+1}
+function gain(n){data.xp+=n;toast('+'+n+' XP conquistados!');}
+function today(){return new Date().toISOString().slice(0,10)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo(0,0);render()}
+function addWorkout(){let name=document.getElementById('workoutName').value.trim(),duration=Number(document.getElementById('workoutDuration').value);if(!name||!duration||duration<1){toast('Preencha o nome e a duração.');return}data.workouts.unshift({name,duration,note:document.getElementById('workoutNote').value,date:today()});data.missions[today()]??={};data.missions[today()].workout=true;gain(25);document.getElementById('workoutName').value='';document.getElementById('workoutDuration').value='';document.getElementById('workoutNote').value='';save()}
+function addFood(){let name=document.getElementById('foodName').value.trim();if(!name){toast('Informe a refeição.');return}data.foods.unshift({name,moment:document.getElementById('foodMoment').value,note:document.getElementById('foodNote').value,date:today()});data.missions[today()]??={};data.missions[today()].food=true;gain(10);document.getElementById('foodName').value='';document.getElementById('foodNote').value='';save()}
+function saveProfile(){data.name=document.getElementById('nameInput').value.trim();save();toast('Perfil salvo!')}
+function render(){let lv=level(),xp=data.xp%100,m=data.missions[today()]||{};document.getElementById('greeting').textContent=data.name?'Vamos nessa, '+data.name+'!':'Construa sua evolução.';document.getElementById('level').textContent=lv;document.getElementById('xpText').textContent=xp+' / 100 XP';document.getElementById('xpBar').style.width=xp+'%';document.getElementById('streak').textContent=data.streak+' 🔥';document.getElementById('workoutCount').textContent=data.workouts.length;let done=[m.workout,m.food,m.rest].filter(Boolean).length;document.getElementById('missionCount').textContent=done+'/3';document.getElementById('missions').innerHTML=[['workout','Registrar um treino','+25 XP'],['food','Registrar uma refeição','+10 XP'],['rest','Separar um tempo para recuperar','Hábito']].map(([k,n,x])=>`<div class="item"><div><b>${n}</b><div class="small muted">${x}</div></div><span class="badge">${m[k]?'Concluída ✓':'Em aberto'}</span></div>`).join('');
+document.getElementById('workoutList').innerHTML=data.workouts.length?data.workouts.map(w=>`<div class="item"><div><b>${esc(w.name)}</b><div class="small muted">${w.date} · ${w.duration} min ${w.note?'· '+esc(w.note):''}</div></div><span class="badge">+25 XP</span></div>`).join(''):'<div class="empty">Seus treinos aparecerão aqui.</div>';
+document.getElementById('foodList').innerHTML=data.foods.length?data.foods.map(f=>`<div class="item"><div><b>${esc(f.name)}</b><div class="small muted">${f.moment} · ${f.date}${f.note?' · '+esc(f.note):''}</div></div></div>`).join(''):'<div class="empty">Suas refeições aparecerão aqui.</div>';
+document.getElementById('profileName').textContent=data.name||'Atleta FORGE';document.getElementById('profileLevel').textContent=lv;document.getElementById('totalXP').textContent=data.xp;document.getElementById('achievements').textContent=(data.workouts.length>=1?1:0)+(data.workouts.length>=5?1:0)+(data.foods.length>=1?1:0);document.getElementById('nameInput').value=data.name;
+let a=[['Primeiro passo','Registre seu primeiro treino.',data.workouts.length>=1],['Constância','Registre cinco treinos.',data.workouts.length>=5],['Atenção à rotina','Registre sua primeira refeição.',data.foods.length>=1]];document.getElementById('achievementList').innerHTML=a.map(([n,d,ok])=>`<div class="item"><div><b>${n}</b><div class="small muted">${d}</div></div><span class="badge">${ok?'Desbloqueada':'Bloqueada'}</span></div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let remaining=90,interval=null;function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function updateTimer(){document.getElementById('timerDisplay').textContent=fmt(remaining)}function setTimer(s){remaining=s;updateTimer();if(interval){clearInterval(interval);interval=null;document.getElementById('timerToggle').textContent='Iniciar'}}function toggleTimer(){if(interval){clearInterval(interval);interval=null;document.getElementById('timerToggle').textContent='Continuar'}else{document.getElementById('timerToggle').textContent='Pausar';interval=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(interval);interval=null;document.getElementById('timerToggle').textContent='Iniciar';toast('Descanso concluído!') }},1000)}}function resetTimer(){setTimer(90);document.getElementById('timerToggle').textContent='Iniciar'}
+render();updateTimer();
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;let b=document.getElementById('installBtn');b.hidden=false;b.onclick=async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;b.hidden=true}});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
